@@ -66,7 +66,7 @@ export function SettingsSheet({ s }) {
 const AWARDS = [['lots_traded', 'Merchant Prince', 'most lots traded'], ['strength_destroyed', 'Warmonger', 'most strength destroyed'], ['genuine_sent', 'Santa', 'most honest gifts'], ['traps_sprung', 'Grinch', 'most traps sprung'],
   ['spite_spent', 'Best Ghost', 'most Spite spent'], ['relics_found', 'Archaeologist', 'most Relics found'], ['liberations', 'Liberator', 'planets freed for others'], ['rushes', 'Impatient', 'most rushes'], ['raids_suffered', 'Punching Bag', 'most raids suffered']];
 export function EndScreen({ s }) {
-  const g = s.galaxy, w = s.players.find(p => p.id === g.winner), why = { utopia: 'built a Utopia', hegemony: 'rules by Hegemony', cap: 'has the most Prestige on the last day' }[g.ended_reason] ?? 'wins';
+  const g = s.galaxy, w = s.players.find(p => p.id === g.winner), why = { utopia: 'built a Utopia', hegemony: 'rules by Hegemony', cap: 'has the most Prestige on the last day', host: 'was ahead when the host ended the season' }[g.ended_reason] ?? 'wins';
   const best = (k) => s.players.filter(p => Number(p.stats?.[k] ?? 0) > 0).sort((a, b) => Number(b.stats[k]) - Number(a.stats[k]))[0];
   return html`<div class="center"><div class="panel"><h1>SEASON OVER</h1>
     ${w ? html`<h2 style=${'color:' + PCOL(w)}>${w.handle} ${why}</h2>` : html`<h2>Nobody wins. Fitting.</h2>`}

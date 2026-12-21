@@ -1,7 +1,7 @@
 -- Grants. Clients hold no table privileges. Only the RPCs below may be executed, and only ping() by anon.
 do $$
 declare t text; f record;
-  rpcs text[] := array['whoami','set_handle','link_device','create_galaxy','peek_galaxy','join_galaxy','pick_planet','leave_lobby','start_galaxy','my_galaxies',
+  rpcs text[] := array['whoami','set_handle','link_device','create_galaxy','peek_galaxy','join_galaxy','pick_planet','leave_lobby','end_galaxy','start_galaxy','my_galaxies',
     'get_state','get_rules','tick_only','get_messages','get_news','open_crates','build','cancel_build','rush_build','buy_burner','set_burner','set_steward',
     'pacify','release_planet','launch_fleet','recall_fleet','set_fleet_options','post_offer','take_offer','cancel_offer','declare_embargo','lift_embargo',
     'post_bounty','set_friend','send_message','send_gift','gift_action','set_billboard','exile_trick','vote_edict','dev_add_bot','dev_warp','dev_grant'];

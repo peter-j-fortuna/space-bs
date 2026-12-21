@@ -733,6 +733,24 @@ begin
   return jsonb_build_object('galaxy', gx.id, 'status', gx.status, 'member', mine);
 end $$;
 
+-- The host closes a galaxy. A lobby is removed outright; a running season ends at once, on today's Prestige.
+create or replace function end_galaxy(g uuid) returns jsonb language plpgsql security definer set search_path = public as $$
+declare pid uuid := _profile(); gx galaxies;
+begin
+  select * into gx from galaxies where id = g for update;
+  if gx.id is null or gx.host_profile <> pid then raise exception 'BAD_TARGET'; end if;
+  if gx.status = 'lobby' then
+    delete from players where galaxy_id = g;
+    delete from galaxies where id = g;
+    return jsonb_build_object('removed', true);
+  elsif gx.status = 'active' then
+    perform tick(g);
+    perform end_season(g, null, 'host');
+    return jsonb_build_object('ended', true);
+  end if;
+  raise exception 'GALAXY_ENDED';
+end $$;
+
 create or replace function leave_lobby(g uuid) returns void language plpgsql security definer set search_path = public as $$
 declare pid uuid := _profile();
 begin
@@ -841,7 +859,7 @@ begin
     'players', (select coalesce(jsonb_agg(jsonb_build_object('id', p.id, 'handle', p.handle, 'color', p.color, 'status', p.status,
         'pick', p.pick, 'prestige', p.prestige, 'utopia', p.utopia_count, 'hegemony', p.hegemony_count, 'is_bot', p.is_bot,
         'type', (select type from planets where id = p.home_planet)) order by p.prestige desc, p.handle), '[]'::jsonb)
-      from players p where p.galaxy_id = gx.id),
+      from players p where p.galaxy_id = gx.id and (gx.status <> 'lobby' or p.pick is not null)),   -- in the lobby the roster lists only those who have locked in
     'planets', (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'name', name, 'type', type, 'seat', seat, 'x', x, 'y', y,
         'owner', owner_player, 'founder', founder_player, 'wonders', wonders)), '[]'::jsonb) from planets where galaxy_id = gx.id),
     'vacant', (select coalesce(jsonb_agg(jsonb_build_object('seat', i, 'x', (m).x, 'y', (m).y)), '[]'::jsonb)
@@ -2843,7 +2861,7 @@ $$ select data from rules where id = 1 $$;
 -- Grants. Clients hold no table privileges. Only the RPCs below may be executed, and only ping() by anon.
 do $$
 declare t text; f record;
-  rpcs text[] := array['whoami','set_handle','link_device','create_galaxy','peek_galaxy','join_galaxy','pick_planet','leave_lobby','start_galaxy','my_galaxies',
+  rpcs text[] := array['whoami','set_handle','link_device','create_galaxy','peek_galaxy','join_galaxy','pick_planet','leave_lobby','end_galaxy','start_galaxy','my_galaxies',
     'get_state','get_rules','tick_only','get_messages','get_news','open_crates','build','cancel_build','rush_build','buy_burner','set_burner','set_steward',
     'pacify','release_planet','launch_fleet','recall_fleet','set_fleet_options','post_offer','take_offer','cancel_offer','declare_embargo','lift_embargo',
     'post_bounty','set_friend','send_message','send_gift','gift_action','set_billboard','exile_trick','vote_edict','dev_add_bot','dev_warp','dev_grant'];

@@ -13,6 +13,8 @@ export function Home({ who, onWho, open }) {
   const load = () => rpc('my_galaxies').then(setList).catch(say);
   useEffect(() => { load(); const c = new URLSearchParams(location.search).get('g'); if (c) open({ code: c }); }, []);
   const create = async () => { try { const r = await rpc('create_galaxy', { name, sandbox }); sfx('confirm'); open({ code: r.code }); } catch (e) { say(e); } };
+  const leave = async (g) => { if (!confirm('Leave ' + g.name + '?')) return; try { await rpc('leave_lobby', { g: g.id }); load(); } catch (e) { say(e); } };
+  const end = async (g) => { if (!confirm(endAsk(g.name, g.status))) return; try { await rpc('end_galaxy', { g: g.id }); sfx('confirm'); load(); } catch (e) { say(e); } };
   const tools = localTools();
   return html`<div class="center"><div class="panel">
     <h1>SPACE BS</h1><p class="dim">Buy. Sell. Deny everything.</p>
@@ -25,6 +27,8 @@ export function Home({ who, onWho, open }) {
     <h3>YOUR GALAXIES</h3>
     ${list === null ? html`<p class="dim">Looking...</p>` : list.length === 0 ? html`<p class="dim">None yet. Create one, or join with a code.</p>` : list.map(g => html`
       <div class="card row"><div class="grow"><b>${g.name}</b> <small>${g.status === 'lobby' ? 'in the lobby' : g.status === 'ended' ? 'finished' : 'day ' + g.day}${g.sandbox ? ' · sandbox' : ''}</small></div>
+        ${g.status === 'lobby' && !g.host ? html`<button class="ghost" onClick=${() => leave(g)}>Leave</button>` : null}
+        ${g.host && g.status !== 'ended' ? html`<button class="ghost" onClick=${() => end(g)}>${g.status === 'lobby' ? 'End' : 'End season'}</button>` : null}
         <button class="go" onClick=${() => open({ code: g.code })}>Open</button></div>`)}
     <h3>CREATE</h3>
     <div class="row"><input placeholder="Galaxy name" value=${name} maxlength="24" onInput=${e => setName(e.target.value)} />
@@ -39,6 +43,8 @@ export function Home({ who, onWho, open }) {
   </div></div>`;
 }
 
+const endAsk = (name, status) => status === 'lobby' ? 'End ' + name + '? The lobby is removed for everyone.' : 'End the season in ' + name + ' now? Whoever leads on Prestige wins. This cannot be undone.';
+
 // One screen for both the lobby and the mid-season join preview.
 export function Lobby({ code, back }) {
   const [pk, setPk] = useState(null), [type, setType] = useState('forge'), [pname, setPname] = useState(''), [color, setColor] = useState(null), [seat, setSeat] = useState(null), [bot, setBot] = useState('');
@@ -51,9 +57,12 @@ export function Lobby({ code, back }) {
   const ready = pk.players.filter(p => p.pick).length, kinds = new Set(pk.players.filter(p => p.pick).map(p => p.pick.type)).size;
   const link = location.origin + location.pathname + '?g=' + code;
   return html`<div class="center"><div class="panel">
-    <div class="row"><h2 class="grow">${pk.name}</h2><button class="ghost" onClick=${back}>Back</button></div>
+    <div class="row"><h2 class="grow">${pk.name}</h2>
+      ${pk.status === 'lobby' && pk.member && !pk.host ? html`<button class="ghost" onClick=${async () => { if (!confirm('Leave ' + pk.name + '?')) return; try { await rpc('leave_lobby', { g: pk.galaxy }); back(); } catch (e) { say(e); } }}>Leave</button>` : null}
+      ${pk.host && pk.status !== 'ended' ? html`<button class="ghost" onClick=${async () => { if (!confirm(endAsk(pk.name, pk.status))) return; try { await rpc('end_galaxy', { g: pk.galaxy }); sfx('confirm'); back(); } catch (e) { say(e); } }}>${pk.status === 'lobby' ? 'End' : 'End season'}</button>` : null}
+      <button class="ghost" onClick=${back}>Back</button></div>
     ${pk.status === 'ended' ? html`<p>This season is over.</p>` : html`
-    <p class="dim">${live ? `Season in progress: day ${pk.day} of 90. You can still join.` : 'In the lobby. The host starts when everyone has picked.'}</p>
+    <p class="dim">${live ? `Season in progress: day ${pk.day} of 90. You can still join.` : 'In the lobby. Commanders appear on the roster once they lock in.'}</p>
     <div class="card"><small>Invite link</small><div class="row"><input class="grow" readonly value=${link} onFocus=${e => e.target.select()} /><span class="chip">${code}</span></div></div>
     <h3>${live ? 'STANDINGS' : 'ROSTER'}</h3>
     ${pk.players.map(p => html`<div class="row"><span class="swatch" style=${'background:' + (COLORS[p.color] ?? '#444') + ';display:inline-block'}></span>
