@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "season": {"days": 90, "utopia_countdown_days": 7, "hegemony_countdown_days": 10, "structure_max": 10},
+  "value_units": {"bux": 1, "ore": 1, "fuel": 1.5, "ember": 3, "brine": 3, "spore": 3, "relic": 40},
+  "types": {
+    "forge": {"core": "ember", "left": "brine", "right": "spore"},
+    "tide": {"core": "brine", "left": "spore", "right": "ember"},
+    "bloom": {"core": "spore", "left": "ember", "right": "brine"}
+  },
+  "drop": {"base": {"ore": 80, "fuel": 30, "bux": 70, "core": 24}, "growth_per_day": 0.02, "conquered_base_mult": 0.5, "exile_stipend_mult": 0.4, "max_banked_crates": 14},
+  "start": {"resources": {"ore": 300, "fuel": 120, "bux": 200, "core": 60}, "structures": {"capitol": 1, "mine": 1, "refinery": 1, "extractor": 1}, "ships": {"hauler": 1, "probe": 1}},
+  "harmony": {"base": 50, "per_biodome_level": 4, "per_wonder": 5, "prod_min": 0.8, "prod_max": 1.2, "golden_age_min": 85},
+  "tier": {"capitol_levels_per_tier": 3},
+  "structures": {
+    "capitol": {"cost": {"ore": 150, "fuel": 30, "bux": 100, "own": 8, "left": 6, "right": 6}, "from": {"own": 2, "left": 6, "right": 6}, "growth": 1.45, "hours": 2},
+    "mine": {"cost": {"ore": 60, "fuel": 10, "bux": 30, "own": 4, "left": 3, "right": 3}, "from": {"own": 2, "left": 4, "right": 6}, "growth": 1.45, "hours": 1, "yield": {"res": "ore", "a": 30, "b": 5}},
+    "refinery": {"cost": {"ore": 70, "bux": 30, "own": 4, "left": 3, "right": 3}, "from": {"own": 2, "right": 4, "left": 6}, "growth": 1.45, "hours": 1, "yield": {"res": "fuel", "a": 12, "b": 2}},
+    "extractor": {"cost": {"ore": 60, "fuel": 20, "bux": 40, "left": 4, "right": 4}, "from": {"left": 4, "right": 6}, "growth": 1.45, "hours": 1, "yield": {"res": "core", "a": 7, "b": 1.5}},
+    "hub": {"cost": {"ore": 50, "fuel": 10, "bux": 50, "own": 4, "left": 3, "right": 3}, "from": {"own": 2, "right": 4, "left": 6}, "growth": 1.45, "hours": 1, "yield": {"res": "bux", "a": 26, "b": 4}},
+    "shipyard": {"cost": {"ore": 100, "fuel": 30, "bux": 40, "own": 3, "ember": 4, "brine": 3}, "from": {"own": 2, "ember": 4, "brine": 6}, "growth": 1.45, "hours": 1.5},
+    "barracks": {"cost": {"ore": 80, "fuel": 10, "bux": 30, "own": 3, "spore": 4, "ember": 3}, "from": {"own": 2, "spore": 4, "ember": 6}, "growth": 1.45, "hours": 1.5},
+    "shield": {"cost": {"ore": 80, "fuel": 20, "bux": 40, "own": 3, "brine": 4, "spore": 3}, "from": {"own": 2, "brine": 4, "spore": 6}, "growth": 1.45, "hours": 1.5},
+    "sensor": {"cost": {"ore": 50, "fuel": 20, "bux": 40, "own": 3, "left": 2, "right": 2}, "from": {"own": 2, "left": 4, "right": 6}, "growth": 1.45, "hours": 1},
+    "vault": {"cost": {"ore": 80, "bux": 40, "own": 3, "left": 2, "right": 2}, "from": {"own": 2, "right": 4, "left": 6}, "growth": 1.45, "hours": 1},
+    "biodome": {"cost": {"ore": 70, "fuel": 10, "bux": 40, "own": 4, "left": 3, "right": 3}, "from": {"own": 2, "right": 4, "left": 6}, "growth": 1.45, "hours": 1}
+  },
+  "wonders": [
+    {"key": "w1", "needs_biodome": 2, "hours": 24, "cost": {"ore": 480, "fuel": 170, "bux": 210, "ember": 55, "brine": 55, "spore": 55, "relic": 1}},
+    {"key": "w2", "needs_biodome": 3, "hours": 36, "cost": {"ore": 800, "fuel": 280, "bux": 340, "ember": 95, "brine": 95, "spore": 95, "relic": 2}},
+    {"key": "w3", "needs_biodome": 4, "hours": 48, "cost": {"ore": 1400, "fuel": 500, "bux": 600, "ember": 170, "brine": 170, "spore": 170, "relic": 4}},
+    {"key": "w4", "needs_biodome": 5, "hours": 60, "cost": {"ore": 2100, "fuel": 760, "bux": 900, "ember": 255, "brine": 255, "spore": 255, "relic": 5}},
+    {"key": "w5", "needs_biodome": 6, "hours": 72, "cost": {"ore": 3000, "fuel": 1150, "bux": 1300, "ember": 370, "brine": 370, "spore": 370, "relic": 8}}
+  ],
+  "ships": {
+    "probe": {"cost": {"ore": 30, "fuel": 10}, "str": 0, "speed": 3.0, "cargo": 0, "troops": 0, "fuel100": 5, "hours": 1, "shipyard": 1},
+    "hauler": {"cost": {"ore": 80, "fuel": 20, "bux": 20}, "str": 1, "speed": 1.0, "cargo": 150, "troops": 0, "fuel100": 15, "hours": 2, "shipyard": 1},
+    "corvette": {"cost": {"ore": 60, "fuel": 20, "own": 8}, "str": 10, "speed": 1.4, "cargo": 15, "troops": 0, "fuel100": 12, "hours": 2, "shipyard": 2},
+    "frigate": {"cost": {"ore": 120, "fuel": 40, "ember": 15, "brine": 8}, "str": 36, "speed": 1.0, "cargo": 30, "troops": 0, "fuel100": 36, "hours": 4, "shipyard": 4},
+    "dropship": {"cost": {"ore": 100, "fuel": 40, "spore": 15, "ember": 8}, "str": 4, "speed": 0.8, "cargo": 0, "troops": 40, "fuel100": 36, "hours": 4, "shipyard": 5},
+    "dreadnought": {"cost": {"ore": 500, "fuel": 200, "ember": 60, "brine": 60, "spore": 60, "relic": 2}, "str": 260, "speed": 0.7, "cargo": 100, "troops": 0, "fuel100": 180, "hours": 16, "shipyard": 8}
+  },
+  "defense": {"militia_base": 40, "militia_per_day": 6, "militia_per_day_sq": 0.15, "garrison_base": 60, "garrison_per_day": 4, "garrison_per_day_sq": 0.1, "garrison_per_barracks": 40, "garrison_regen": 0.2, "banked_crate_bonus": 0.02, "shield_per_level": 0.05},
+  "map": {
+    "base_speed_units_per_hour": 2.5,
+    "spacing": 120,
+    "belt_offset": 30,
+    "jitter": 3,
+    "courier_speed": 4.0,
+    "seats": [[-60.0, -34.6], [60.0, -34.6], [0.0, 69.3], [0.0, -138.6], [120.0, 69.3], [-120.0, 69.3], [-180.0, -34.6], [-120.0, -138.6], [120.0, -138.6], [180.0, -34.6], [60.0, 173.2], [-60.0, 173.2]],
+    "sites": [
+      {"kind": "derelict", "x": 60.0, "y": 34.6, "seats": [1, 2, 4]},
+      {"kind": "derelict", "x": -60.0, "y": 34.6, "seats": [0, 2, 5]},
+      {"kind": "derelict", "x": 0.0, "y": -69.3, "seats": [0, 1, 3]},
+      {"kind": "frontier_gas", "x": -60.0, "y": -103.9, "seats": [0, 3, 7]},
+      {"kind": "frontier_ore", "x": 60.0, "y": -103.9, "seats": [1, 3, 8]},
+      {"kind": "frontier_gas", "x": 60.0, "y": 103.9, "seats": [2, 4, 10]},
+      {"kind": "frontier_ore", "x": -60.0, "y": 103.9, "seats": [2, 5, 11]},
+      {"kind": "frontier_gas", "x": 120.0, "y": 0.0, "seats": [1, 4, 9]},
+      {"kind": "frontier_ore", "x": -120.0, "y": 0.0, "seats": [0, 5, 6]},
+      {"kind": "derelict", "x": -120.0, "y": -69.3, "seats": [0, 6, 7]},
+      {"kind": "derelict", "x": 120.0, "y": -69.3, "seats": [1, 8, 9]},
+      {"kind": "derelict", "x": 0.0, "y": 138.6, "seats": [2, 10, 11]},
+      {"kind": "derelict", "x": 180.0, "y": 34.6, "seats": [4, 9]},
+      {"kind": "derelict", "x": -180.0, "y": 34.6, "seats": [5, 6]},
+      {"kind": "derelict", "x": -60.0, "y": -173.2, "seats": [3, 7]},
+      {"kind": "derelict", "x": 60.0, "y": -173.2, "seats": [3, 8]},
+      {"kind": "derelict", "x": 120.0, "y": 138.6, "seats": [4, 10]},
+      {"kind": "derelict", "x": -120.0, "y": 138.6, "seats": [5, 11]},
+      {"kind": "frontier_gas", "x": 0.0, "y": 207.8, "seats": [10, 11]},
+      {"kind": "frontier_ore", "x": -180.0, "y": -103.9, "seats": [6, 7]},
+      {"kind": "frontier_gas", "x": 180.0, "y": -103.9, "seats": [8, 9]}
+    ],
+    "per_player_rates": {
+      "belt": {"res": "ore", "rate": 100},
+      "frontier_ore": {"res": "ore", "rate": 80},
+      "frontier_gas": {"res": "fuel", "rate": 35},
+      "derelict": {"res": "relic", "rate": 0.6, "bux": 40}
+    },
+    "pool_days": {"belt": 3, "frontier_ore": 3, "frontier_gas": 3, "derelict": 5}
+  },
+  "newcomer": {"catchup_share_of_missed_base": 0.5, "days_missed_per_rush_token": 2, "shelter": {"raid_days": 4, "invade_days": 9, "ends_if_owner_attacks": true}},
+  "combos": {
+    "smelter_loop": {"req": {"mine": 3, "refinery": 3}, "effect": {"ore": 1.15, "fuel": 1.15}, "hint": "Dig and refine in step."},
+    "company_town": {"req": {"hub": 3, "biodome": 2}, "effect": {"bux": 1.2}, "hint": "Shops need shoppers."},
+    "deep_vein": {"req": {"mine": 5, "extractor": 5}, "effect": {"core": 1.2}, "hint": "Dig deeper where it glows."},
+    "closed_loop": {"req": {"mine": 6, "refinery": 6, "extractor": 6, "hub": 6}, "effect": {"ore": 1.15, "fuel": 1.15, "bux": 1.15, "core": 1.15}, "hint": "Four engines, one rhythm."},
+    "trinity_reserve": {"req": {"stock_each_core": 100}, "effect": {"ore": 1.1, "fuel": 1.1, "bux": 1.1, "core": 1.1}, "hint": "Keep a little of everything on the shelf."},
+    "garden_state": {"req": {"biodome": 4, "harmony": 70}, "effect": {"wonder_cost": 0.85}, "hint": "A happy garden draws cheap blueprints."},
+    "think_tank": {"req": {"sensor": 3, "capitol": 4}, "effect": {"build_hours": 0.75}, "hint": "Seat the watchers next to the deciders."},
+    "soft_power": {"req": {"biodome": 3, "stat_gifts_sent": 5}, "effect": {"harmony": 5, "wonder_cost": 0.9}, "hint": "Generosity is an investment."},
+    "world_peace": {"req": {"pacts_with_all": true, "no_embargo": true}, "effect": {"harmony": 5, "wonder_cost": 0.85}, "hint": "Shake every hand. Hold no grudge."},
+    "reactor_grade": {"req": {"burners_min": 2}, "effect": {"wonder_cost": 0.9}, "hint": "Three fires, burning bright."},
+    "war_economy": {"req": {"shipyard": 5, "refinery": 5}, "effect": {"fleet_fuel": 0.75}, "hint": "Fuel and hulls from the same street."},
+    "iron_wall": {"req": {"shield": 5, "station_platform": 3}, "effect": {"defense": 1.15}, "hint": "A shield with something behind it."},
+    "shock_troops": {"req": {"barracks": 5, "shipyard": 5}, "effect": {"troops": 1.25}, "hint": "Train them where the ships are built."},
+    "arsenal": {"req": {"shipyard": 6, "mine": 6}, "effect": {"ship_cost": 0.85}, "hint": "Ore to hull without a middleman."},
+    "twin_cores": {"req": {"types_owned": 2}, "effect": {"core": 1.2}, "hint": "Two colours under one flag."},
+    "triple_crown": {"req": {"types_owned": 3}, "effect": {"core": 1.2, "wonder_cost": 0.8}, "hint": "All three."}
+  },
+  "fleet_combos": {
+    "wolfpack": {"req": {"corvette": 15, "only": ["corvette", "probe"]}, "effect": {"speed": 1.25}, "hint": "Send only the small ones, and send many."},
+    "combined_arms": {"req": {"corvette": 5, "frigate": 5, "dreadnought": 1}, "effect": {"strength": 1.15}, "hint": "Small, medium, and one very large."}
+  },
+  "burners": {
+    "boosts": {"ember": "ore", "brine": "fuel", "spore": "bux"},
+    "full_burn_boosts": "core",
+    "levels": [
+      {"burn": 8, "mult": 1.15, "cost": {"ore": 120, "bux": 80, "core": 20}, "lit_drops_needed": 0, "capitol": 1},
+      {"burn": 20, "mult": 1.3, "cost": {"ore": 400, "bux": 250, "core": 60}, "lit_drops_needed": 4, "capitol": 3},
+      {"burn": 45, "mult": 1.5, "cost": {"ore": 1200, "bux": 700, "core": 150, "relic": 2}, "lit_drops_needed": 6, "capitol": 5}
+    ]
+  },
+  "unlocks": {
+    "starter": ["capitol", "mine", "refinery", "extractor", "hub", "shipyard", "probe", "hauler", "care_package", "muffins"],
+    "hidden": {
+      "sensor": {"req": {"stat_fleets_launched": 1}, "hint": "Send something out there first."},
+      "biodome": {"req_any": [{"stat_trades_filled": 1}, {"capitol": 3}], "hint": "People settle where business gets done."},
+      "vault": {"req_any": [{"stat_raids_suffered": 1}, {"held_bux": 1000}, {"capitol": 4}], "hint": "You will want one the day you have something to lose."},
+      "barracks": {"req_any": [{"capitol": 3}, {"stat_hostiles_sighted": 1}], "hint": "Recruiting starts when the neighbours get loud."},
+      "shield": {"req_any": [{"capitol": 3}, {"stat_hostiles_sighted": 1}], "hint": "Nobody buys an umbrella on a sunny day."},
+      "corvette": {"req": {"shipyard": 2}, "hint": "A bigger Shipyard has bigger ideas."},
+      "frigate": {"req": {"shipyard": 4, "held_ember": 30, "held_brine": 30}, "hint": "Heat and coolant in one hull."},
+      "dropship": {"req": {"shipyard": 5, "barracks": 3}, "hint": "Soldiers need a ride."},
+      "dreadnought": {"req": {"shipyard": 8, "stat_relics_found": 3}, "hint": "Something old makes something enormous."},
+      "dock": {"req": {"stat_max_fleets_out": 2}, "hint": "Run out of parking."},
+      "platform": {"req": {"shield": 2}, "hint": "A shield wants teeth."},
+      "bazaar": {"req": {"stat_trades_filled": 8}, "hint": "Become a regular at the Exchange."},
+      "outpost_kit": {"req": {"shipyard": 3, "stat_far_gathers": 1}, "hint": "Bring something home from beyond the belt."},
+      "burner_1": {"req": {"extractor": 2}, "hint": "Cores can do more than sit in a warehouse.", "per_core": {"held": 30}},
+      "burner_2": {"req": {"capitol": 3}, "hint": "Keep the fire going for a while.", "per_core": {"lit_drops": 4}},
+      "burner_3": {"req": {"capitol": 5}, "hint": "Keep it going longer. Bring something ancient.", "per_core": {"lit_drops": 6}},
+      "w1": {"req": {"biodome": 2, "held_ember": 50, "held_brine": 50, "held_spore": 50}, "hint": "Three colours in one warehouse."},
+      "w2": {"req": {"biodome": 3, "wonders_built": 1}, "hint": "Finish what you started."},
+      "w3": {"req": {"biodome": 4, "wonders_built": 2}, "hint": "Finish what you started."},
+      "w4": {"req": {"biodome": 5, "wonders_built": 3}, "hint": "Finish what you started."},
+      "w5": {"req": {"biodome": 6, "wonders_built": 4}, "hint": "One left."},
+      "fireworks": {"req": {"stat_gifts_sent": 1}, "hint": "Give once."},
+      "gnome": {"req": {"stat_gifts_received": 1}, "hint": "Receive once."},
+      "warp_coupon": {"req": {"stat_fleets_returned": 3}, "hint": "Welcome a few ships home."},
+      "daisies": {"req": {"shield": 2}, "hint": "Flowers for the well defended."},
+      "pizza": {"req": {"stat_rushes": 1}, "hint": "Be in a hurry, once."},
+      "glitter_bomb": {"req": {"stat_gifts_received": 1}, "hint": "A box can hold anything."},
+      "weevils": {"req": {"stat_trades_filled": 5}, "hint": "Regular customers learn dirty tricks."},
+      "bug": {"req": {"stat_probes_scouted": 1}, "hint": "Take a good look at a neighbour."},
+      "trojan_crate": {"req": {"barracks": 3}, "hint": "Soldiers fit in boxes too."},
+      "emp_cake": {"req_any": [{"shield": 4}, {"stat_battles_won": 1}], "hint": "Know shields, or break one."},
+      "mimic": {"req_any": [{"stat_traps_suffered": 1}, {"stat_trades_filled": 15}], "hint": "Get bitten, or get rich."},
+      "cursed_idol": {"req": {"stat_relics_found": 5}, "hint": "Dig up enough old things and one digs back."}
+    }
+  },
+  "perks": {
+    "forge": {"ship_hours_mult": 0.75},
+    "tide": {"shield_per_level_bonus": 0.02},
+    "bloom": {"garrison_mult": 1.25, "harmony": 5}
+  },
+  "queues": {"structure_slots": 2, "extra_slot_at_capitol": 6, "hours_growth": 1.4, "shipyard_speed_per_level": 0.08, "cancel_refund": 0.8},
+  "fleets": {"base_slots": 2, "size_classes": {"S": 0, "M": 100, "L": 500, "XL": 2000}},
+  "stations": {
+    "dock": {"max": 5, "cost_per_level": {"ore": 200, "fuel": 60, "brine": 15, "ember": 8}, "hours_per_level": 6, "fleet_slots": 1},
+    "platform": {"max": 5, "cost_per_level": {"ore": 120, "brine": 20, "spore": 8}, "hours_per_level": 6, "strength": [50, 150, 300, 500, 750]},
+    "bazaar": {"max": 5, "cost_per_level": {"ore": 150, "bux": 150, "spore": 15, "ember": 8}, "hours_per_level": 6, "offer_slots": 2, "bux_bonus": 0.04}
+  },
+  "outposts": {
+    "kit_cost": {"ore": 300, "fuel": 100, "brine": 30, "ember": 15, "spore": 15},
+    "kit_hours": 6,
+    "kit_shipyard": 3,
+    "share": [0.4, 0.6, 0.8],
+    "strength": [40, 120, 300],
+    "upgrade_cost_mult": [1, 2, 4],
+    "upgrade_hours": [0, 12, 24],
+    "sensor_radius": 20
+  },
+  "combat": {"rng_spread": 0.1, "militia_regen": 0.25, "platform_offline_hours": 48, "relic_per_strength_destroyed": 0.002},
+  "raid": {"loot_share": 0.5, "harmony_penalty": 10, "harmony_days": 3, "max_stack": 3, "sabotage_hours": 48},
+  "vault": {"base": 0.2, "per_level": 0.06},
+  "sensor": {"radius_base": 20, "radius_per_level": 6, "composition_level": 3, "probe_detect_level": 2, "scan_base": 0.4, "scan_per_level": 0.06, "probe_intel_hours": 24},
+  "market": {
+    "base_slots": 3,
+    "slots_per_2_hub": 1,
+    "listing_fee": 5,
+    "max_lots": 20,
+    "default_hours": 72,
+    "max_hours": 168,
+    "steward": {"idle_hours": 48, "core_share": 0.5, "lot": 10, "keep_days": 7}
+  },
+  "embargo": {"upkeep_bux_per_tier": 20, "min_hours": 72, "harmony": -5, "max": "ceil((players - 1) / 2)"},
+  "pact": {"max_days": 14},
+  "bounty": {"min": 100, "payout_share": 0.5},
+  "occupation": {"unrest_start": 60, "unrest_decay": 4, "unrest_output_cap": 80, "sabotage_unrest": 12, "pacify_unrest": 15, "pacify_cost_per_tier": {"spore": 40, "bux": 100}, "revolt_base": 60, "revolt_per_day": 5, "revolt_fail_unrest": -30, "harmony_per_occupied": -8, "invade_harmony": -8, "invade_harmony_days": 7, "loot_share": 0.5, "liberation_prestige": 150, "occupied_harmony_unrest_div": 2, "liberated_garrison_share": 0.25},
+  "exile": {
+    "spite_per_day": 3,
+    "spite_max": 12,
+    "corsair": {"str": 12, "speed": 1.6, "cargo": 40, "fuel100": 0, "base_cap": 3, "cap_per_20_days": 1, "max_cap": 7, "respawn_per_day": 1},
+    "actions": {
+      "sabotage": {"spite": 2, "per_day": 1},
+      "leak": {"spite": 1, "hours": 24},
+      "rumor": {"spite": 1, "max_chars": 80},
+      "hex": {"spite": 2, "time_mult": 1.15},
+      "tailwind": {"spite": 2, "time_mult": 0.85},
+      "gremlins": {"spite": 3, "pause_hours": 6},
+      "poltergeist": {"spite": 1, "hours": 24}
+    }
+  },
+  "edicts": {
+    "every_days": 7,
+    "duration_days": 3,
+    "options": 3,
+    "list": {
+      "solar_flare": {"travel_time_mult": 1.25},
+      "trade_winds": {"travel_time_mult": 0.8},
+      "bull_market": {"drop_bux_mult": 1.5},
+      "meteor_shower": {"leader_militia_mult": 0.7},
+      "amnesty": {"unrest": -25},
+      "audit": {"stocks_public": true},
+      "black_friday": {"gift_price_mult": 0.5},
+      "jubilee": {"bonus_crate": true}
+    }
+  },
+  "rush": {"bux_per_hour_per_tier": 12, "token_max_hours": 12, "tokens_work_on_wonders": false, "absent_grace_days": 2, "max_tokens": 10},
+  "gifts": {
+    "courier_hours_min": 2,
+    "auto_open_hours": 48,
+    "max_sent_per_day": 3,
+    "max_unopened": 10,
+    "anonymous_mult": 1.5,
+    "scan_bux_per_tier": 15,
+    "return_bux": 20,
+    "regift_bux": 10,
+    "genuine": {
+      "care_package": {"cost": {"bux": 10}, "payload": "resources chosen by the sender"},
+      "muffins": {"cost": {"bux": 80}, "effect": {"harmony": 10, "days": 3}},
+      "warp_coupon": {"cost": {"bux": 120, "ember": 10}, "effect": {"next_fleet_speed_mult": 1.25}},
+      "daisies": {"cost": {"bux": 150, "brine": 10}, "effect": {"defense_mult": 1.15, "hours": 48}},
+      "fireworks": {"cost": {"bux": 60}, "effect": {"harmony": 3, "days": 2, "cosmetic": "fireworks"}},
+      "gnome": {"cost": {"bux": 100}, "effect": {"trophy": true}},
+      "pizza": {"cost": {"bux": 100, "spore": 10}, "effect": {"rush_tokens": 1}}
+    },
+    "traps": {
+      "glitter_bomb": {"cost": {"bux": 60}, "effect": {"harmony": -2, "days": 1, "cosmetic": "glitter"}},
+      "weevils": {"cost": {"bux": 150, "spore": 10}, "effect": {"eat_share": 0.08, "of": ["ore", "fuel"], "drops": 3}},
+      "bug": {"cost": {"bux": 200, "relic": 1}, "effect": {"intel_days": 3}},
+      "emp_cake": {"cost": {"bux": 300, "relic": 2, "ember": 20}, "effect": {"shield_off_hours": 12, "platforms_off_hours": 12}},
+      "trojan_crate": {"cost": {"bux": 250, "relic": 1, "spore": 20}, "effect": {"freeze_queues_hours": 24, "garrison_mult": 0.85}},
+      "mimic": {"cost": {"bux": 200, "relic": 1}, "effect": {"steal_bux_share": 0.1, "cap_per_tier": 500}},
+      "cursed_idol": {"cost": {"bux": 150, "relic": 1}, "effect": {"bux_loss_per_drop": 0.04, "must_regift": true}}
+    }
+  },
+  "prestige": {"planet": 300, "wonder": 120, "structure_level": 4, "station_level": 10, "strength_div": 10, "stock_vu_div": 400, "harmony": 1},
+  "wonder_perks": {
+    "w1": {"production_mult": 1.05},
+    "w2": {"build_hours_mult": 0.85},
+    "w3": {"fleet_slots": 1},
+    "w4": {"raid_harmony_penalty_mult": 0.5},
+    "w5": {"golden_age": true}
+  },
+  "limits": {"message_chars": 280, "messages_per_minute": 20, "offer_note_chars": 140, "gift_note_chars": 200, "billboard_chars": 60, "planet_name_chars": [3, 16], "basket_lines": 8, "open_galaxies_per_profile": 3, "key_attempts_per_hour": 5, "players": [3, 12]},
+  "tick": {"batch": 300, "poll_seconds": 45, "poke_min_seconds": 2}
+}
