@@ -9,7 +9,7 @@ const TYPES = [['forge', 'Forge', 'Makes Ember. Ships built here take 25% less t
 const say = (e) => store.toast?.(e.message, true);
 
 export function Home({ who, onWho, open }) {
-  const [list, setList] = useState(null), [name, setName] = useState(''), [sandbox, setSandbox] = useState(isLocal), [code, setCode] = useState(''), [handle, setHandle] = useState(who.handle), [key, setKey] = useState('');
+  const [list, setList] = useState(null), [name, setName] = useState(''), [sandbox, setSandbox] = useState(isLocal), [code, setCode] = useState(''), [handle, setHandle] = useState(store.who?.handle ?? who.handle), [key, setKey] = useState('');
   const load = () => rpc('my_galaxies').then(setList).catch(say);
   useEffect(() => { load(); const c = new URLSearchParams(location.search).get('g'); if (c) open({ code: c }); }, []);
   const create = async () => { try { const r = await rpc('create_galaxy', { name, sandbox }); sfx('confirm'); open({ code: r.code }); } catch (e) { say(e); } };
@@ -47,13 +47,14 @@ const endAsk = (name, status) => status === 'lobby' ? 'End ' + name + '? The lob
 
 // One screen for both the lobby and the mid-season join preview.
 export function Lobby({ code, back }) {
-  const [pk, setPk] = useState(null), [type, setType] = useState('forge'), [pname, setPname] = useState(''), [color, setColor] = useState(null), [seat, setSeat] = useState(null), [bot, setBot] = useState('');
+  const [handle, setHandle] = useState(store.who?.handle ?? ''), [pk, setPk] = useState(null), [type, setType] = useState('forge'), [pname, setPname] = useState(''), [color, setColor] = useState(null), [seat, setSeat] = useState(null), [bot, setBot] = useState('');
   const load = async () => { try { let p = await rpc('peek_galaxy', { code }); if (p.status === 'lobby' && !p.member) { await rpc('join_galaxy', { code }); p = await rpc('peek_galaxy', { code }); } if (p.member && p.status !== 'lobby') return enter(p.galaxy); setPk(p); } catch (e) { say(e); back(); } };
   useEffect(() => { load(); const i = setInterval(load, 5000); return () => clearInterval(i); }, [code]);
   if (!pk) return html`<div class="center"><div class="panel">Hailing the galaxy...</div></div>`;
   const live = pk.status === 'active', free = pk.free_colors, col = color ?? free[0];
   const mult = pk.core_mult_if?.[type] ?? pk.core_mult;
   const pick = async () => { try { await rpc('pick_planet', { g: pk.galaxy, seat: live ? seat : null, ptype: type, pname_: pname, color: col }); sfx('unlock'); if (live) enter(pk.galaxy); else load(); } catch (e) { say(e); } };
+  const rename = async () => { try { const r = await rpc('set_handle', { h: handle }); store.who = { ...store.who, handle: r.handle }; setHandle(r.handle); sfx('confirm'); load(); } catch (e) { say(e); } };
   const ready = pk.players.filter(p => p.pick).length, kinds = new Set(pk.players.filter(p => p.pick).map(p => p.pick.type)).size;
   const link = location.origin + location.pathname + '?g=' + code;
   return html`<div class="center"><div class="panel">
@@ -64,6 +65,8 @@ export function Lobby({ code, back }) {
     ${pk.status === 'ended' ? html`<p>This season is over.</p>` : html`
     <p class="dim">${live ? `Season in progress: day ${pk.day} of 90. You can still join.` : 'In the lobby. Commanders appear on the roster once they lock in.'}</p>
     <div class="card"><small>Invite link</small><div class="row"><input class="grow" readonly value=${link} onFocus=${e => e.target.select()} /><span class="chip">${code}</span></div></div>
+    ${pk.member ? html`<${Field} label="Your commander name (2 to 16 characters)"><div class="row"><input class="grow" value=${handle} maxlength="16" onInput=${e => setHandle(e.target.value)} onKeyDown=${e => e.key === 'Enter' && rename()} />
+      <button disabled=${handle.trim().length < 2 || handle.trim() === store.who?.handle} onClick=${rename}>Rename</button></div><//>` : null}
     <h3>${live ? 'STANDINGS' : 'ROSTER'}</h3>
     ${pk.players.map(p => html`<div class="row"><span class="swatch" style=${'background:' + (COLORS[p.color] ?? '#444') + ';display:inline-block'}></span>
       <b class="grow">${p.handle}</b><small>${p.status === 'exile' ? 'Exile' : title(p.type ?? p.pick?.type ?? 'choosing')}${p.pick ? ' · ' + p.pick.name : ''}${live ? ' · ' + p.prestige + ' Prestige' : ''}${p.utopia ? ' · Golden Age ' + p.utopia + '/7' : ''}${p.hegemony ? ' · Hegemony ' + p.hegemony + '/10' : ''}</small></div>`)}

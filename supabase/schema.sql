@@ -599,7 +599,8 @@ begin
   h := btrim(h);
   if h is null or length(h) < 2 or length(h) > 16 then raise exception 'BAD_INPUT'; end if;
   update profiles set handle = h where id = pid;
-  update players set handle = h where profile_id = pid and status = 'lobby';
+  -- The new name follows the commander into every lobby and every season still running; finished seasons keep the old one.
+  update players set handle = h where profile_id = pid and galaxy_id in (select id from galaxies where status <> 'ended');
   return jsonb_build_object('handle', h);
 end $$;
 

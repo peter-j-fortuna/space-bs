@@ -42,12 +42,20 @@ export function StandingsSheet({ s }) {
   </div>`;
 }
 
+// Changing the commander name mid-season: it updates every galaxy that has not ended.
+function Rename() {
+  const [h, setH] = useState(store.who?.handle ?? '');
+  const go = async () => { try { const r = await rpc('set_handle', { h }); store.who = { ...store.who, handle: r.handle }; setH(r.handle); sfx('confirm'); store.toast?.('You are now ' + r.handle + '.'); refresh(); } catch (e) { store.toast?.(e.message, true); } };
+  return html`<div class="row"><input class="grow" value=${h} maxlength="16" placeholder="Commander name" onInput=${e => setH(e.target.value)} onKeyDown=${e => e.key === 'Enter' && go()} />
+    <button disabled=${h.trim().length < 2 || h.trim() === store.who?.handle} onClick=${go}>Rename</button></div>`;
+}
+
 export function SettingsSheet({ s }) {
   const g = s.galaxy, [hours, setHours] = useState(24), [, bump] = useState(0), tools = localTools();
   const [grant, setGrant] = useState('{"ore":5000,"fuel":2000,"bux":3000,"ember":300,"brine":300,"spore":300,"relic":5}');
   const q = (n) => { stage.setQuality?.(n); localStorage.setItem('sbs.quality', n); bump(x => x + 1); };
   return html`<div class="sheet"><button class="close ghost" onClick=${() => setUi({ overlay: null })}>X</button><h2>SETTINGS</h2>
-    <div class="card"><b>${store.who?.handle}</b>
+    <div class="card"><${Rename} />
       ${isLocal ? html`<p class="dim">Offline practice mode. Everything lives in this browser.</p>` : html`<p>Commander Key: <b class="num" style="user-select:all">${store.who?.commander_key}</b></p><p class="dim">This key is your whole account. Type it on another device to carry on there. Anyone who has it is you.</p>`}</div>
     <div class="card"><label class="row"><input type="checkbox" checked=${s.me.steward_on} onChange=${e => act('set_steward', { g: g.id, on_: e.target.checked })} /> Steward: after 48 hours away, sell half of my new core at fair prices</label></div>
     <div class="card"><label class="row"><input type="checkbox" checked=${!isMuted()} onChange=${e => { setMuted(!e.target.checked); bump(x => x + 1); sfx('tap'); }} /> Sound</label>
